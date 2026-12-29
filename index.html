@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fernando Mendoza — Chicago Auto Service</title>
+<style>
+  :root{
+    --steel-900:#0b0c0e;
+    --steel-800:#121418;
+    --steel-700:#1a1d22;
+    --steel-600:#262a31;
+    --steel-500:#3a404a;
+    --chrome:#c9d0da;
+    --mute:#8a929e;
+    --paper:#eceff3;
+    --hazard:#f2b705;
+    --hazard-2:#16130a;
+    --orange:#e8561b;
+    --green:#3ddc84;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Arial Narrow","Franklin Gothic Medium","Helvetica Neue",Arial,sans-serif;
+    background:var(--steel-900);
+    color:var(--paper);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:44px 44px;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* Shared display type */
+  .display{
+    font-family:Impact,"Arial Narrow Bold","Franklin Gothic Demi Cond",Arial,sans-serif;
+    text-transform:uppercase;letter-spacing:.02em;font-weight:400;
+  }
+
+  /* Hazard stripe */
+  .hazard{
+    height:10px;
+    background:repeating-linear-gradient(-45deg,var(--hazard) 0 18px,var(--hazard-2) 18px 36px);
+  }
+
+  /* Bolt head decoration */
+  .bolt{
+    width:12px;height:12px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#8d96a3,#3a404a 60%,#1a1d22);
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.6);
+    flex:0 0 12px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:linear-gradient(180deg,#15181d,#0f1114);
+    border-bottom:2px solid var(--steel-500);
+    box-shadow:0 6px 18px -10px rgba(0,0,0,.9);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{
+    font-family:Impact,"Arial Narrow Bold",sans-serif;
+    font-size:1.5rem;letter-spacing:.08em;text-transform:uppercase;
+    display:flex;align-items:center;gap:12px;
+  }
+  .brand .mark{
+    width:44px;height:44px;display:grid;place-items:center;
+    background:var(--hazard);color:var(--hazard-2);font-size:1.3rem;
+    clip-path:polygon(12% 0,88% 0,100% 12%,100% 88%,88% 100%,12% 100%,0 88%,0 12%);
+  }
+  .brand b{color:var(--hazard);font-weight:400}
+  .menu{display:flex;gap:30px;align-items:center}
+  .menu a{
+    font-family:"Arial Narrow",Arial,sans-serif;font-weight:700;
+    font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);
+    transition:color .2s;
+  }
+  .menu a:hover{color:var(--hazard)}
+  .phone-pill{
+    background:var(--hazard);color:var(--hazard-2) !important;
+    padding:10px 18px;font-weight:700;letter-spacing:.06em;
+    clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+    transition:background .2s,transform .15s;
+  }
+  .phone-pill:hover{background:#ffc83a;transform:translateY(-1px)}
+  .burger{display:none;background:var(--steel-600);border:1px solid var(--steel-500);color:var(--paper);font-size:1.3rem;padding:6px 12px;cursor:pointer}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:100px 0 120px;
+    background:
+      linear-gradient(115deg,transparent 0 62%,rgba(242,183,5,.06) 62% 62.4%,transparent 62.4%),
+      radial-gradient(900px 500px at 85% 0%,rgba(232,86,27,.18),transparent 60%),
+      linear-gradient(180deg,#14171c,#0b0c0e);
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:90px;
+    background:var(--steel-900);
+    clip-path:polygon(0 100%,100% 0,100% 100%);
+  }
+  .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.4fr 1fr;gap:50px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:12px;
+    background:var(--steel-700);border:1px solid var(--steel-500);
+    color:var(--hazard);font-family:"Arial Narrow",Arial,sans-serif;font-weight:700;
+    font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;
+    padding:8px 14px;margin-bottom:26px;
+  }
+  .eyebrow::before{content:"";width:10px;height:10px;background:var(--orange);box-shadow:0 0 10px var(--orange)}
+  .hero h1{
+    font-family:Impact,"Arial Narrow Bold",sans-serif;font-weight:400;
+    font-size:clamp(3.2rem,9vw,6.6rem);line-height:.92;text-transform:uppercase;
+    letter-spacing:.005em;margin-bottom:26px;
+    text-shadow:0 4px 0 rgba(0,0,0,.6);
+  }
+  .hero h1 span{
+    display:inline-block;color:var(--hazard);
+    background:none;
+  }
+  .hero p.lede{max-width:560px;color:var(--chrome);font-size:1.18rem;margin-bottom:36px;border-left:3px solid var(--orange);padding-left:18px}
+  .cta-row{display:flex;gap:16px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 30px;font-family:"Arial Narrow",Arial,sans-serif;font-weight:700;font-size:1.05rem;
+    letter-spacing:.1em;text-transform:uppercase;
+    transition:transform .15s,background .2s,color .2s,border-color .2s;
+  }
+  .btn-primary{
+    background:var(--hazard);color:var(--hazard-2);
+    clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+  }
+  .btn-primary:hover{background:#ffc83a;transform:translateY(-2px)}
+  .btn-ghost{border:2px solid var(--steel-500);color:var(--paper);background:rgba(0,0,0,.3)}
+  .btn-ghost:hover{border-color:var(--hazard);color:var(--hazard)}
+
+  /* Spec panel beside hero */
+  .spec{
+    background:linear-gradient(180deg,var(--steel-700),var(--steel-800));
+    border:1px solid var(--steel-500);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 60px -30px rgba(0,0,0,.9);
+    padding:8px;
+  }
+  .spec-head{
+    display:flex;justify-content:space-between;align-items:center;
+    background:var(--hazard);color:var(--hazard-2);
+    padding:10px 16px;font-family:Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem;
+  }
+  .spec-row{
+    display:flex;align-items:center;gap:16px;
+    padding:20px 16px;border-bottom:1px solid var(--steel-600);
+    font-family:"Arial Narrow",Arial,sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:.08em;text-transform:uppercase;color:var(--chrome);
+  }
+  .spec-row:last-child{border-bottom:0}
+  .spec-row .ic{
+    width:48px;height:48px;display:grid;place-items:center;font-size:1.4rem;
+    background:var(--steel-900);border:1px solid var(--steel-500);
+  }
+
+  /* ---------- Section scaffolding ---------- */
+  section.block{padding:90px 0;position:relative}
+  .kicker{
+    display:inline-block;color:var(--orange);font-family:"Arial Narrow",Arial,sans-serif;font-weight:700;
+    font-size:.85rem;letter-spacing:.24em;text-transform:uppercase;margin-bottom:14px;
+  }
+  .h2{
+    font-family:Impact,"Arial Narrow Bold",sans-serif;font-weight:400;
+    font-size:clamp(2.2rem,5vw,3.6rem);text-transform:uppercase;line-height:1;margin-bottom:10px;
+  }
+  .h2 b{color:var(--hazard);font-weight:400}
+  .section-rule{width:120px;height:6px;background:repeating-linear-gradient(-45deg,var(--hazard) 0 10px,var(--hazard-2) 10px 20px);margin-bottom:44px}
+
+  /* ---------- Services ---------- */
+  #services{background:linear-gradient(180deg,var(--steel-800),var(--steel-900));border-top:1px solid var(--steel-600)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--steel-500);background:var(--steel-800)}
+  .card{
+    position:relative;padding:36px 30px 30px;
+    background:linear-gradient(180deg,var(--steel-700),var(--steel-800));
+    border-right:1px solid var(--steel-500);border-bottom:1px solid var(--steel-500);
+    transition:background .2s,transform .2s;
+  }
+  .card:nth-child(3n){border-right:0}
+  .card:nth-last-child(-n+3){border-bottom:0}
+  .card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--steel-500);
+    transition:background .2s;
+  }
+  .card:hover{background:linear-gradient(180deg,#22262d,var(--steel-800))}
+  .card:hover::before{background:var(--hazard)}
+  .card .bolts{position:absolute;top:14px;right:14px;display:flex;gap:6px}
+  .card .ic{
+    display:grid;place-items:center;width:58px;height:58px;font-size:1.7rem;
+    background:var(--steel-900);border:1px solid var(--steel-500);margin-bottom:20px;
+  }
+  .card h3{
+    font-family:Impact,"Arial Narrow Bold",sans-serif;font-weight:400;
+    font-size:1.55rem;text-transform:uppercase;letter-spacing:.02em;margin-bottom:12px;line-height:1.1;
+  }
+  .card p{color:#a8b0bc;font-size:1rem;margin-bottom:22px}
+  .tag{
+    display:inline-block;font-family:"Arial Narrow",Arial,sans-serif;font-weight:700;
+    font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--hazard-2);background:var(--hazard);padding:5px 12px;
+  }
+
+  /* ---------- Why ---------- */
+  #why{background:var(--steel-900)}
+  .why-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:start}
+  .why-list{list-style:none;margin-top:10px;border-top:2px solid var(--steel-500)}
+  .why-list li{
+    display:flex;gap:16px;align-items:center;padding:17px 4px;
+    border-bottom:1px solid var(--steel-600);color:var(--chrome);font-size:1.12rem;
+  }
+  .check{
+    flex:0 0 26px;width:26px;height:26px;
+    display:grid;place-items:center;font-weight:800;font-size:.9rem;
+    background:var(--steel-900);border:2px solid var(--green);color:var(--green);
+  }
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--steel-500)}
+  .stat{
+    position:relative;padding:34px 22px;text-align:center;
+    background:linear-gradient(180deg,var(--steel-700),var(--steel-800));
+    border-right:1px solid var(--steel-500);border-bottom:1px solid var(--steel-500);
+  }
+  .stat:nth-child(2n){border-right:0}
+  .stat:nth-last-child(-n+2){border-bottom:0}
+  .stat .num{
+    font-family:Impact,"Arial Narrow Bold",sans-serif;font-size:3.4rem;line-height:1;color:var(--hazard);
+    text-shadow:0 3px 0 rgba(0,0,0,.6);
+  }
+  .stat .lbl{
+    margin-top:12px;color:var(--mute);font-family:"Arial Narrow",Arial,sans-serif;font-weight:700;
+    font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;
+  }
+  .stat::before{
+    content:"";position:absolute;left:18px;top:18px;width:8px;height:8px;background:var(--orange);
+  }
+
+  /* ---------- Contact ---------- */
+  #contact{
+    position:relative;text-align:center;padding:100px 0;overflow:hidden;
+    background:
+      radial-gradient(700px 360px at 50% -10%,rgba(232,86,27,.22),transparent 60%),
+      linear-gradient(180deg,var(--steel-800),var(--steel-900));
+    border-top:1px solid var(--steel-600);
+  }
+  #contact .h2{margin-bottom:18px}
+  #contact p{color:var(--chrome);max-width:540px;margin:0 auto 38px;font-size:1.15rem}
+  .bigphone{
+    display:inline-flex;align-items:center;gap:14px;
+    background:var(--hazard);color:var(--hazard-2);
+    font-family:Impact,"Arial Narrow Bold",sans-serif;font-size:1.8rem;letter-spacing:.04em;
+    padding:20px 42px;
+    clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);
+    transition:transform .15s,background .2s;
+  }
+  .bigphone:hover{background:#ffc83a;transform:translateY(-2px)}
+
+  /* ---------- Footer ---------- */
+  footer{background:#070809;border-top:0;padding:64px 0 28px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px;margin-bottom:44px}
+  footer .brand{margin-bottom:18px}
+  footer p.about{color:var(--mute);font-size:1rem;max-width:360px}
+  footer h4{
+    font-family:Impact,"Arial Narrow Bold",sans-serif;font-weight:400;font-size:1.1rem;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--hazard);margin-bottom:16px;
+    padding-bottom:10px;border-bottom:1px solid var(--steel-600);
+  }
+  footer ul{list-style:none}
+  footer ul li{color:var(--mute);font-size:1rem;padding:5px 0}
+  footer ul li a:hover{color:var(--hazard)}
+  .foot-bottom{
+    border-top:2px solid var(--steel-600);padding-top:22px;
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    color:#5d646f;font-size:.9rem;letter-spacing:.04em;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:920px){
+    .menu{display:none}
+    .burger{display:block}
+    .hero-inner{grid-template-columns:1fr;gap:40px}
+    .grid{grid-template-columns:1fr 1fr}
+    .card:nth-child(3n){border-right:1px solid var(--steel-500)}
+    .card:nth-child(2n){border-right:0}
+    .card:nth-last-child(-n+3){border-bottom:1px solid var(--steel-500)}
+    .card:nth-last-child(-n+2){border-bottom:0}
+    .why-grid{grid-template-columns:1fr;gap:46px}
+    .foot-grid{grid-template-columns:1fr;gap:30px}
+  }
+  @media(max-width:600px){
+    .grid{grid-template-columns:1fr}
+    .card{border-right:0 !important;border-bottom:1px solid var(--steel-500) !important}
+    .card:last-child{border-bottom:0 !important}
+    .bigphone{font-size:1.4rem;padding:16px 28px}
+    .hero{padding:72px 0 110px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand"><span class="mark">⚙</span>MENDOZA<b>AUTO</b></a>
+    <nav class="menu">
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:7736802671" class="phone-pill">☎ 773-680-2671</a>
+    </nav>
+    <button class="burger" aria-label="Menu" onclick="document.querySelector('.menu').style.display=(getComputedStyle(document.querySelector('.menu')).display==='none'?'flex':'none')">☰</button>
+  </div>
+  <div class="hazard"></div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow">Chicago's Trusted Mechanic</span>
+      <h1>Fernando<br><span>Mendoza</span></h1>
+      <p class="lede">Professional automotive service you can trust. From oil changes to brake jobs, struts to battery replacements — done right, the first time.</p>
+      <div class="cta-row">
+        <a href="tel:7736802671" class="btn btn-primary">📞 Call Now</a>
+        <a href="#services" class="btn btn-ghost">Our Services</a>
+      </div>
+    </div>
+    <aside class="spec" aria-label="Highlights">
+      <div class="spec-head"><span>Shop Specs</span><span>CHI</span></div>
+      <div class="spec-row"><span class="ic">🔧</span>Expert Service</div>
+      <div class="spec-row"><span class="ic">📍</span>Chicago, IL</div>
+      <div class="spec-row"><span class="ic">✅</span>Done Right, First Time</div>
+    </aside>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="kicker">What We Do</div>
+    <h2 class="h2">Our <b>Services</b></h2>
+    <div class="section-rule"></div>
+    <div class="grid">
+      <article class="card">
+        <div class="bolts"><span class="bolt"></span><span class="bolt"></span></div>
+        <span class="ic">🛢️</span>
+        <h3>Premium Oil Change</h3>
+        <p>Full synthetic, high-mileage, or conventional oil changes with filter replacement and a multi-point inspection. Keep your engine running clean and strong.</p>
+        <span class="tag">Special Pricing</span>
+      </article>
+      <article class="card">
+        <div class="bolts"><span class="bolt"></span><span class="bolt"></span></div>
+        <span class="ic">🔩</span>
+        <h3>Essential Maintenance</h3>
+        <p>Fluid top-offs, air filter replacement, tire rotation, and belt checks — the foundational services that extend the life of your vehicle.</p>
+        <span class="tag">Package Deal</span>
+      </article>
+      <article class="card">
+        <div class="bolts"><span class="bolt"></span><span class="bolt"></span></div>
+        <span class="ic">🔋</span>
+        <h3>Battery Service</h3>
+        <p>Battery testing, terminal cleaning, and full battery replacement. Don't get stranded — we'll make sure your car starts every time.</p>
+        <span class="tag">Professional</span>
+      </article>
+      <article class="card">
+        <div class="bolts"><span class="bolt"></span><span class="bolt"></span></div>
+        <span class="ic">🛑</span>
+        <h3>Brake Service</h3>
+        <p>Pad replacement, rotor resurfacing or replacement, and caliper inspection. Stop safely. We handle front, rear, and complete brake jobs.</p>
+        <span class="tag">Special Pricing</span>
+      </article>
+      <article class="card">
+        <div class="bolts"><span class="bolt"></span><span class="bolt"></span></div>
+        <span class="ic">🔧</span>
+        <h3>Strut &amp; Shock Replacement</h3>
+        <p>Restore your ride quality and handling precision. We replace worn struts and shocks so you can feel the difference the moment you drive away.</p>
+        <span class="tag">Special Pricing</span>
+      </article>
+      <article class="card">
+        <div class="bolts"><span class="bolt"></span><span class="bolt"></span></div>
+        <span class="ic">🔨</span>
+        <h3>Wheel Lock Extraction</h3>
+        <p>Lost your wheel lock key? No problem. Our professional extraction service removes stubborn wheel locks without damaging your wheels or lugs.</p>
+        <span class="tag">Specialist Service</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Why -->
+<section class="block" id="why">
+  <div class="wrap why-grid">
+    <div>
+      <div class="kicker">Why Choose Us</div>
+      <h2 class="h2">Built On Trust <b>&amp; Expertise</b></h2>
+      <div class="section-rule"></div>
+      <ul class="why-list">
+        <li><span class="check">✓</span>Honest, upfront pricing — no surprise charges</li>
+        <li><span class="check">✓</span>Experienced mechanic with years of hands-on work</li>
+        <li><span class="check">✓</span>Fast turnaround — we respect your time</li>
+        <li><span class="check">✓</span>Quality parts and premium service on every job</li>
+        <li><span class="check">✓</span>Chicago-based and community-focused</li>
+        <li><span class="check">✓</span>Clear communication throughout the whole repair</li>
+      </ul>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">6+</div><div class="lbl">Services Offered</div></div>
+      <div class="stat"><div class="num">100%</div><div class="lbl">Satisfaction Goal</div></div>
+      <div class="stat"><div class="num">CHI</div><div class="lbl">Chicago Based</div></div>
+      <div class="stat"><div class="num">1st</div><div class="lbl">Time Right</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="block" id="contact">
+  <div class="wrap">
+    <div class="kicker">Get In Touch</div>
+    <h2 class="h2">Ready to Book Your Service?</h2>
+    <div class="section-rule" style="margin:0 auto 26px"></div>
+    <p>Give Fernando a call — fast, fair, and professional every time.</p>
+    <a href="tel:7736802671" class="bigphone">📞 773-680-2671</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="hazard" style="margin-bottom:56px"></div>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="brand"><span class="mark">⚙</span>MENDOZA<b>AUTO</b></a>
+        <p class="about">Professional automotive service in Chicago, IL. Fernando Mendoza brings skill, honesty, and pride to every vehicle he works on.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Oil Change Special</a></li>
+          <li><a href="#services">Essential Maintenance</a></li>
+          <li><a href="#services">Battery Service</a></li>
+          <li><a href="#services">Brake Service</a></li>
+          <li><a href="#services">Strut &amp; Shock Replacement</a></li>
+          <li><a href="#services">Wheel Lock Extraction</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:7736802671">773-680-2671</a></li>
+          <li>📍 Chicago, Illinois</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Fernando Mendoza Auto Service — Chicago, IL</span>
+      <span>All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
